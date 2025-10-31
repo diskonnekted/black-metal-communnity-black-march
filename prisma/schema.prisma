@@ -17,8 +17,20 @@ model User {
   id        String   @id @default(cuid())
   email     String   @unique
   name      String?
+  username  String?  @unique
+  avatar    String?
+  bio       String?
+  role      String   @default("member") // member, admin, moderator
+  joinedAt  DateTime @default(now())
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  
+  // Relations
+  events     Event[]
+  forumPosts ForumPost[]
+  forumReplies ForumReply[]
+  tracks     MusicTrack[]
+  galleryImages GalleryImage[]
 }
 
 model Post {
@@ -29,4 +41,128 @@ model Post {
   authorId  String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  date        DateTime
+  location    String
+  venue       String?
+  price       String?
+  image       String?
+  status      String   @default("upcoming") // upcoming, ongoing, completed, cancelled
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  organizerId String?
+  organizer   User?    @relation(fields: [organizerId], references: [id])
+  bands       EventBand[]
+}
+
+model EventBand {
+  id      String @id @default(cuid())
+  eventId String
+  bandId  String
+  name    String
+  event   Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  
+  @@unique([eventId, bandId])
+}
+
+model MusicTrack {
+  id          String   @id @default(cuid())
+  title       String
+  artist      String
+  album       String?
+  genre       String?  @default("black metal")
+  duration    String?
+  audioUrl    String?
+  coverImage  String?
+  description String?
+  plays       Int      @default(0)
+  likes       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  uploadedBy String?
+  uploader   User?    @relation(fields: [uploadedBy], references: [id])
+}
+
+model ForumCategory {
+  id          String @id @default(cuid())
+  name        String @unique
+  description String?
+  color       String @default("#dc2626")
+  order       Int    @default(0)
+  
+  // Relations
+  posts ForumPost[]
+}
+
+model ForumPost {
+  id         String   @id @default(cuid())
+  title      String
+  content    String
+  views      Int      @default(0)
+  isPinned   Boolean  @default(false)
+  isLocked   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  
+  // Relations
+  authorId   String
+  author     User     @relation(fields: [authorId], references: [id])
+  categoryId String
+  category   ForumCategory @relation(fields: [categoryId], references: [id])
+  replies    ForumReply[]
+}
+
+model ForumReply {
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relations
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+  postId    String
+  post      ForumPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  parentId  String?
+  parent    ForumReply? @relation("ReplyReplies", fields: [parentId], references: [id])
+  replies   ForumReply[] @relation("ReplyReplies")
+}
+
+model GalleryImage {
+  id          String   @id @default(cuid())
+  title       String?
+  description String?
+  imageUrl    String
+  thumbnailUrl String?
+  tags        String? // comma separated tags
+  featured    Boolean  @default(false)
+  width       Int?
+  height      Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  uploadedBy  String?
+  uploader    User?    @relation(fields: [uploadedBy], references: [id])
+}
+
+model CommunityStats {
+  id            String @id @default(cuid())
+  memberCount   Int    @default(0)
+  eventCount    Int    @default(0)
+  trackCount    Int    @default(0)
+  forumPostCount Int   @default(0)
+  galleryCount  Int    @default(0)
+  lastUpdated   DateTime @default(now())
+  
+  @@unique([id])
 }
