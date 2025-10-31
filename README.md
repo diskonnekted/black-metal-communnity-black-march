@@ -1,141 +1,170 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# 🤘 Black Metal Community Website
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+A complete black metal community website with depressive aesthetic, built with Next.js 15 and modern web technologies.
 
-## ✨ Technology Stack
+## 🎸 Features
 
-This scaffold provides a robust foundation built with:
+### 🌑 Frontend
+- **Depressive Dark Theme**: Somber and atmospheric design
+- **Responsive Layout**: Works perfectly on desktop and mobile
+- **Interactive Elements**: Smooth animations and transitions
+- **Single Page Application**: Smooth scrolling navigation
 
-### 🎯 Core Framework
-- **⚡ Next.js 15** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+### 🏢 Admin Dashboard
+- **Complete CRUD Operations**: Full content management system
+- **Authentication System**: Secure login with JWT tokens
+- **Real-time Statistics**: Live data from database
+- **Role-based Access**: Admin and moderator roles
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
+### 📊 Content Management
+- **Events Management**: Create, edit, delete events with band lineups
+- **Music Showcase**: Upload and manage music tracks
+- **Gallery System**: Manage photos with tags and featured images
+- **Forum Platform**: Discussion board with categories
 
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
+## 🛠️ Tech Stack
 
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Axios** - Promise-based HTTP client
+- **Framework**: Next.js 15 with App Router
+- **Language**: TypeScript 5
+- **Styling**: Tailwind CSS 4
+- **Database**: Prisma ORM with SQLite
+- **Authentication**: JWT tokens
+- **UI Components**: shadcn/ui (New York style)
+- **Icons**: Lucide React
 
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation Node.js and TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
+## 🚀 Getting Started
 
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
 
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
+### Installation
 
-## 🎯 Why This Scaffold?
-
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
-
-## 🚀 Quick Start
-
+1. Clone the repository:
 ```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
+git clone https://github.com/diskonnekted/black-metal-communnity-black-march.git
+cd black-metal-communnity-black-march
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
+2. Install dependencies:
+```bash
+npm install
+```
 
-## 🤖 Powered by Z.ai
+3. Set up environment variables:
+```bash
+cp .env.example .env.local
+```
 
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
+4. Set up the database:
+```bash
+npm run db:push
+npm run db:seed
+```
 
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
+5. Start the development server:
+```bash
+npm run dev
+```
 
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
+6. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## 🔐 Admin Access
+
+### Login Credentials
+- **URL**: `http://localhost:3000/admin/login`
+- **Admin Username**: `deathmetal666`
+- **Admin Password**: `admin123`
+
+### Alternative Credentials
+- **Moderator**: `grimlord` / `moderator123`
+- **Member**: `blacksoul` / `deathmetal666`
 
 ## 📁 Project Structure
 
 ```
 src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
+├── app/
+│   ├── admin/           # Admin dashboard and login
+│   ├── api/            # API routes for CRUD operations
+│   └── page.tsx        # Main landing page
+├── components/ui/       # shadcn/ui components
 ├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
+├── lib/                # Utility functions and database client
+└── prisma/             # Database schema and seed files
 ```
 
-## 🎨 Available Features & Components
+## 🎨 Design Philosophy
 
-This scaffold includes a comprehensive set of modern web development tools:
+The website embraces a **depressive and somber aesthetic** that reflects the black metal genre:
 
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
+- **Color Palette**: Grayscale with subtle gray accents
+- **Typography**: Light fonts with generous spacing
+- **Animations**: Subtle and understated transitions
+- **Layout**: Clean, minimal, and atmospheric
+- **Imagery**: Dark and moody visual elements
 
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
+## 📊 Database Schema
 
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
+The application uses a comprehensive database schema with the following main models:
 
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Axios + TanStack Query
-- **State Management**: Simple and scalable with Zustand
+- **Users**: Authentication and role management
+- **Events**: Concert and gig management
+- **MusicTrack**: Music library management
+- **GalleryImage**: Photo gallery system
+- **ForumPost**: Discussion board functionality
+- **CommunityStats**: Statistics tracking
 
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
+## 🔧 API Endpoints
 
-## 🤝 Get Started with Z.ai
+### Authentication
+- `POST /api/auth/login` - User login
+- `POST /api/auth/logout` - User logout
+- `POST /api/auth/verify` - Token verification
 
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
+### Content Management
+- `GET/POST /api/events` - Events CRUD
+- `PUT/DELETE /api/events/[id]` - Event operations
+- `GET/POST /api/music` - Music CRUD
+- `PUT/DELETE /api/music/[id]` - Music operations
+- `GET/POST /api/gallery` - Gallery CRUD
+- `PUT/DELETE /api/gallery/[id]` - Gallery operations
+- `GET/POST /api/forum` - Forum CRUD
+- `PUT/DELETE /api/forum/[id]` - Forum operations
+- `GET /api/stats` - Community statistics
+
+## 🚀 Deployment
+
+### Environment Variables
+```env
+DATABASE_URL="file:./dev.db"
+JWT_SECRET="your-secret-key"
+```
+
+### Build for Production
+```bash
+npm run build
+npm start
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🎸 Acknowledgments
+
+- Built for the black metal community
+- Inspired by the darkness and atmosphere of the genre
+- Created with passion for underground music
 
 ---
 
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+*"In the darkness, we find our light."* 🤘
